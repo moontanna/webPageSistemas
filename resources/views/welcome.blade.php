@@ -214,6 +214,12 @@
             color: #fff;
             padding: 10px 16px;
             font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .nav-logout-form {
+            margin: 0;
         }
 
         .nav a.nav-button,
@@ -349,6 +355,63 @@
 
         .top-intro {
             scroll-margin-top: 92px;
+        }
+
+        .purpose-section {
+            margin-top: 48px;
+        }
+
+        .purpose-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px 32px;
+        }
+
+        .purpose-card {
+            padding: 20px 0 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.28);
+            color: #fff;
+        }
+
+        .purpose-card-with-image {
+            display: grid;
+            grid-column: 1 / -1;
+            grid-template-columns: minmax(0, 1fr) minmax(240px, 30%);
+            align-items: center;
+            gap: 28px;
+            padding-top: 24px;
+        }
+
+        .purpose-card-with-image:nth-child(2) > .purpose-image {
+            order: -1;
+        }
+
+        .purpose-image {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 10px 28px rgba(10, 18, 22, 0.12);
+        }
+
+        .purpose-card h3 {
+            margin: 0 0 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .purpose-card p,
+        .purpose-card ul {
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        .purpose-card ul {
+            padding-left: 20px;
+        }
+
+        .purpose-card li + li {
+            margin-top: 8px;
         }
 
         .product-lineup {
@@ -563,6 +626,14 @@
 
             .intro-copy { padding: 20px; }
 
+            .purpose-grid { grid-template-columns: 1fr; }
+
+            .purpose-card-with-image { grid-template-columns: 1fr; }
+
+            .purpose-card-with-image:nth-child(2) > .purpose-image { order: 0; }
+
+            .purpose-image { aspect-ratio: 16 / 9; }
+
             .product-lineup { padding: 20px 14px 24px; }
 
             .product-grid {
@@ -645,6 +716,15 @@
                 <a href="{{ route('ventas') }}">Tienda</a>
                 <a href="{{ route('calculadora') }}">Calculadora</a>
 
+                @guest
+                    <a href="{{ route('login') }}" class="nav-button">Iniciar sesión</a>
+                @else
+                    <form action="{{ route('logout') }}" method="POST" class="nav-logout-form">
+                        @csrf
+                        <button type="submit" class="nav-button">Cerrar sesión</button>
+                    </form>
+                @endguest
+
                 <a href="/contact" class="nav-button">Contáctanos</a>
             </nav>
         </div>
@@ -676,6 +756,43 @@
                         <li>Mayor valor en tu propiedad.</li>
                     </ul>
                     <a href="{{ route('ventas') }}" class="btn-primary">Visitar tienda</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="purpose-section" aria-labelledby="purpose-title">
+            <div class="intro-copy glass-panel">
+                <h2 id="purpose-title">Nuestro propósito</h2>
+                <div class="purpose-grid">
+                    <article class="purpose-card purpose-card-with-image">
+                        <div>
+                            <h3>Misión</h3>
+                            <p>Acercar soluciones de energía solar confiables a hogares y negocios de Yucatán, con asesoría y productos que les ayuden a aprovechar el sol, reducir su gasto eléctrico y avanzar hacia un consumo más responsable.</p>
+                        </div>
+                        <img class="purpose-image" src="https://www.yucatan.gob.mx/docs/saladeprensa/10554_3_780.jpg" alt="Paneles solares en Yucatán" loading="lazy">
+                    </article>
+
+                    <article class="purpose-card purpose-card-with-image">
+                        <div>
+                            <h3>Visión</h3>
+                            <p>Ser una empresa referente en energía solar en Yucatán por la calidad de nuestras soluciones y nuestro compromiso con un futuro más sostenible.</p>
+                        </div>
+                        <img class="purpose-image" src="https://i0.wp.com/newspack-yucatan.s3.amazonaws.com/uploads/2026/04/cfe-transicion-energetica-peninsula-yucatan-inversion-extranjera-dos-parques-solares.png?fit=780,468&amp;ssl=1" alt="Parque solar fotovoltaico en Yucatán" loading="lazy">
+                    </article>
+
+                    <article class="purpose-card">
+                        <h3>Objetivo general</h3>
+                        <p>Impulsar la adopción de energía solar en hogares y negocios mediante soluciones adecuadas a sus necesidades, acompañándolos para aprovechar mejor los recursos renovables y disminuir su dependencia de la red eléctrica.</p>
+                    </article>
+
+                    <article class="purpose-card">
+                        <h3>Objetivos específicos</h3>
+                        <ul>
+                            <li>Orientar a cada cliente para identificar una solución solar acorde con su consumo y presupuesto.</li>
+                            <li>Promover los beneficios económicos y ambientales de la energía renovable.</li>
+                            <li>Brindar atención cercana durante el proceso de selección y compra.</li>
+                        </ul>
+                    </article>
                 </div>
             </div>
         </section>
