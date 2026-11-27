@@ -697,7 +697,7 @@
                 <a href="{{ route('ventas') }}">Tienda</a>
                 <a href="{{ route('calculadora') }}">Calculadora</a>
 
-                <a href="/contact" class="nav-button">Contáctanos</a>
+                <a href="/administrador/login" class="nav-button">Iniciar sesión</a>
             </nav>
         </div>
 
