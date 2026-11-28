@@ -593,13 +593,25 @@
                     {{ $producto->descripcion }}
                 </p>
 
-                <div class="price-label">Precio de referencia</div>
+                <div class="price-label">Precio</div>
 
-                <p class="price">
-                    Precio pendiente de configurar
-                    <span>MXN</span>
-                </p>
+<p class="price">
+    @if(isset($producto->precio) && $producto->precio !== null)
+        ${{ number_format($producto->precio, 2) }}
+        <span>MXN</span>
+    @else
+        Precio no disponible
+    @endif
+</p>
+<div class="stock">
+    <strong>Cantidad disponible:</strong>
 
+    @if(isset($producto->cantidad_disponible))
+        {{ $producto->cantidad_disponible }} unidades
+    @else
+        No especificada
+    @endif
+</div>
                 <a class="product-action"
                    href="{{ route('contact') }}">
                     Consultar producto

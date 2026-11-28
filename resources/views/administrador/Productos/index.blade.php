@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Productos | SunGo</title>
 
     <style>
@@ -13,6 +14,21 @@
 
         h1 {
             color: #16834b;
+        }
+
+        /* Botón regresar al panel */
+        .btn-regresar {
+            display: inline-block;
+            background: #16834b;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+
+        .btn-regresar:hover {
+            background: #106638;
         }
 
         table {
@@ -73,6 +89,11 @@
 
 <body>
 
+    <!-- Regresar al panel principal -->
+    <a href="{{ route('administrador.dashboard') }}" class="btn-regresar">
+        ← Volver al panel
+    </a>
+
     <h1>Administración de productos SunGo</h1>
 
     <p>Productos registrados en la tienda.</p>
@@ -103,7 +124,8 @@
 
                     <td>
                         @if($producto->ruta)
-                            <img src="{{ asset($producto->ruta) }}" alt="{{ $producto->nombre }}">
+                            <img src="{{ asset($producto->ruta) }}"
+                                 alt="{{ $producto->nombre }}">
                         @else
                             Sin imagen
                         @endif
@@ -143,4 +165,3 @@
 
 </body>
 </html>
-

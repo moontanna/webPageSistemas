@@ -1,12 +1,42 @@
-```php
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Agregar producto | SunGo</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background: #f4f7f4;
+        }
+
+        .btn-regresar {
+            display: inline-block;
+            background: #16834b;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+
+        .btn-regresar:hover {
+            background: #106638;
+        }
+
+        h1 {
+            color: #16834b;
+        }
+    </style>
 </head>
 <body>
+
+    <!-- Regresar al panel principal -->
+    <a href="{{ route('administrador.dashboard') }}" class="btn-regresar">
+        ← Volver al panel
+    </a>
 
     <h1>Agregar producto SunGo</h1>
 
@@ -89,4 +119,3 @@
 
 </body>
 </html>
-```
