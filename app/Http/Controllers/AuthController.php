@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Http; // AGREGADO (4a)
 
 class AuthController extends Controller
 {
@@ -20,6 +21,13 @@ class AuthController extends Controller
             'email' => 'required|email',
             'password' => 'required',
         ]);
+
+        // AGREGADO (4b): verificar reCAPTCHA v3
+        if (!$this->recaptchaValido($request)) {
+            return back()->withErrors([
+                'email' => 'No pudimos verificar que no eres un robot. Intenta de nuevo.',
+            ])->onlyInput('email');
+        }
 
         $credentials['rol'] = 'admin';
 
@@ -47,6 +55,13 @@ class AuthController extends Controller
             'email' => 'required|email',
             'password' => 'required',
         ]);
+
+        // AGREGADO (4b): verificar reCAPTCHA v3
+        if (!$this->recaptchaValido($request)) {
+            return back()->withErrors([
+                'email' => 'No pudimos verificar que no eres un robot. Intenta de nuevo.',
+            ])->onlyInput('email');
+        }
 
         if (Auth::attempt($credentials)) {
 
@@ -84,5 +99,33 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect('/');
+    }
+
+    // AGREGADO (4c): preguntar a Google si el token de reCAPTCHA v3 es válido
+    private function recaptchaValido(Request $request): bool
+    {
+        $token = $request->input('g-recaptcha-response');
+
+        if (!$token) {
+            return false;
+        }
+
+        try {
+            $respuesta = Http::asForm()
+                ->timeout(10)
+                ->post('https://www.google.com/recaptcha/api/siteverify', [
+                    'secret' => config('services.recaptcha.secret_key'),
+                    'response' => $token,
+                    'remoteip' => $request->ip(),
+                ])
+                ->json();
+        } catch (\Exception $e) {
+            report($e); // queda registrado en storage/logs/laravel.log
+            return false;
+        }
+
+        return ($respuesta['success'] ?? false)
+            && ($respuesta['action'] ?? '') === 'login'
+            && ($respuesta['score'] ?? 0) >= 0.5;
     }
 }

@@ -554,11 +554,7 @@
         </div>
 
         <div class="catalog-panel glass-panel">
-            <div class="catalog-toolbar">
-                <span>4 productos</span>
-                <span>Precios en MXN</span>
-            </div>
-
+           
 <div class="catalog-toolbar">
     <span>{{ $productos->count() }} productos</span>
     <span>Precios en MXN</span>
