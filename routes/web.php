@@ -7,6 +7,7 @@ use App\Http\Controllers\AdministradorController;
 use App\Http\Controllers\SeccionController;
 use App\Http\Controllers\ContenidoController;
 use App\Http\Controllers\RegistroController;
+use App\Http\Controllers\PerfilController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -181,3 +182,15 @@ Route::put('/perfil', function (\Illuminate\Http\Request $request) {
     return view('pregfrec');
 })->name('preguntasfrecuentes');
 
+Route::middleware('auth')->group(function () {
+
+    Route::get('/administrador/perfil', [PerfilController::class, 'index'])
+        ->name('administrador.perfil');
+
+    Route::get('/administrador/perfil/editar', [PerfilController::class, 'editar'])
+        ->name('administrador.perfil.editar');
+
+    Route::put('/administrador/perfil/actualizar', [PerfilController::class, 'actualizar'])
+        ->name('administrador.perfil.actualizar');
+
+});
