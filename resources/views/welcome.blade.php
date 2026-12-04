@@ -754,6 +754,7 @@
     </div>
 
     <header>
+<<<<<<< HEAD
         <div class="topbar">
             <a class="logo" href="/" aria-label="SunGo, inicio">
                 <img src="{{ asset('Imagenes/logo-sungo.png') }}" alt="SunGo Energía Solar">
@@ -780,6 +781,9 @@
                 <a href="/administrador/login" class="nav-button">Iniciar sesión</a>
             </nav>
         </div>
+=======
+          @include('vistasparciales.navbar')
+>>>>>>> 96a93926762ddb96127c6592fec5754849423a44
 
         <div class="hero-copy">
             <div class="hero-glass glass-panel">
@@ -810,6 +814,29 @@
                     <a href="{{ route('ventas') }}" class="btn-primary">Visitar tienda</a>
                 </div>
             </div>
+        </section>
+
+        <section class="mision-vision">
+            <div class="glass-panel">
+                <h2>Misión</h2>
+                <p>En SunGo, nuestra misión es ofrecer soluciones de energía solar accesibles, eficientes y de calidad, permitiendo que más personas y empresas aprovechen la energía del sol para reducir sus gastos de electricidad y contribuir al cuidado del medio ambiente.</p>
+            </div>
+            <div class="glass-panel">
+                <h2>Visión</h2>
+                <p>Ser una empresa líder en soluciones de energía solar accesible, reconocida por acercar las energías renovables a todos los hogares y negocios, impulsando un futuro más sostenible, económico y limpio para las próximas generaciones.</p>
+            </div>
+        </section>
+
+        <section class="objetivos glass-panel">
+            <h2>Objetivo general</h2>
+            <p>Facilitar el acceso a la energía solar mediante paneles solares económicos, eficientes y de calidad.</p>
+
+            <h2>Objetivos específicos</h2>
+            <ol>
+                <li>Ofrecer paneles solares a precios accesibles.</li>
+                <li>Promover el uso de energías limpias y renovables.</li>
+                <li>Reducir los gastos de electricidad de nuestros clientes.</li>
+            </ol>
         </section>
 
         <section class="product-lineup glass-panel" id="products">

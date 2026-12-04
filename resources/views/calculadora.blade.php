@@ -718,21 +718,7 @@ button {
     </div>
 
     <header>
-        <div class="topbar">
-            <a class="logo" href="/" aria-label="SunGo, inicio">
-                <img src="{{ asset('Imagenes/logo-sungo.png') }}" alt="SunGo Energía Solar">
-            </a>
-            <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
-                <span></span>
-            </button>
-            <nav class="nav" id="mainNav" aria-label="Menú principal">
-                <a href="#">Inicio</a>
-                <a href="{{ route('ventas') }}">Tienda</a>
-                <a href="{{ route('calculadora') }}">Calculadora</a>
-                <a href="#about">Nosotros</a>
-                <a href="/contact" class="nav-button">Contáctanos</a>
-            </nav>
-        </div>
+        @include('vistasparciales.navbar')
 
     </header>
 

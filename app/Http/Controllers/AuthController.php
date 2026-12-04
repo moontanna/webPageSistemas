@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -80,6 +81,8 @@ class AuthController extends Controller
     }
 }
 =======
+=======
+>>>>>>> 96a93926762ddb96127c6592fec5754849423a44
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http; // AGREGADO (4a)
@@ -129,6 +132,10 @@ class AuthController extends Controller
     // Iniciar sesión de clientes y administradores
     public function login(Request $request)
     {
+<<<<<<< HEAD
+=======
+        
+>>>>>>> 96a93926762ddb96127c6592fec5754849423a44
         $credentials = $request->validate([
             'email' => 'required|email',
             'password' => 'required',
@@ -207,4 +214,7 @@ class AuthController extends Controller
             && ($respuesta['score'] ?? 0) >= 0.5;
     }
 }
+<<<<<<< HEAD
 >>>>>>> 0ed43dab507ebe108593dbe92742d7d655271fd9
+=======
+>>>>>>> 96a93926762ddb96127c6592fec5754849423a44

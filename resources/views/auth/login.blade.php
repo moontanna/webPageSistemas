@@ -57,7 +57,11 @@
         button {
             width: 100%;
             padding: 12px;
+<<<<<<< HEAD
             background: #16834b;
+=======
+            background: #161d83;
+>>>>>>> 96a93926762ddb96127c6592fec5754849423a44
             color: white;
             border: none;
             border-radius: 7px;
@@ -66,7 +70,11 @@
         }
 
         button:hover {
+<<<<<<< HEAD
             background: #106638;
+=======
+            background: #2d1066;
+>>>>>>> 96a93926762ddb96127c6592fec5754849423a44
         }
 
         .mensaje {
@@ -75,7 +83,11 @@
             border-radius: 7px;
             text-align: center;
             background: #d4edda;
+<<<<<<< HEAD
             color: #155724;
+=======
+            color: #1f1557;
+>>>>>>> 96a93926762ddb96127c6592fec5754849423a44
         }
 
         .error {
@@ -89,7 +101,11 @@
         }
 
         .crear-cuenta a {
+<<<<<<< HEAD
             color: #16834b;
+=======
+            color: #1f1683;
+>>>>>>> 96a93926762ddb96127c6592fec5754849423a44
             text-decoration: none;
             font-weight: bold;
         }
@@ -114,7 +130,11 @@
             position: absolute;
             top: 15px;
             left: 20px;
+<<<<<<< HEAD
             color: #16834b;
+=======
+            color: #311683;
+>>>>>>> 96a93926762ddb96127c6592fec5754849423a44
             text-decoration: none;
             font-size: 14px;
             font-weight: bold;
@@ -221,6 +241,10 @@
 
 </div>
 <!-- AGREGADO: reCAPTCHA v3 -->
+<<<<<<< HEAD
+=======
+
+>>>>>>> 96a93926762ddb96127c6592fec5754849423a44
 <script src="https://www.google.com/recaptcha/api.js?render={{ config('services.recaptcha.site_key') }}"></script>
 <script>
     const formulario = document.querySelector('form');
@@ -237,7 +261,10 @@
         });
     });
 </script>
+<<<<<<< HEAD
 
+=======
+>>>>>>> 96a93926762ddb96127c6592fec5754849423a44
 </body>
 
 </html>

@@ -8,6 +8,7 @@ use App\Http\Controllers\AdministradorController;
 use App\Http\Controllers\SeccionController;
 use App\Http\Controllers\ContenidoController;
 use App\Http\Controllers\RegistroController;
+<<<<<<< HEAD
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])
@@ -26,6 +27,9 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
+=======
+use App\Http\Controllers\PerfilController;
+>>>>>>> 96a93926762ddb96127c6592fec5754849423a44
 
 Route::get('/', function () {
     return view('welcome');
@@ -139,4 +143,80 @@ Route::get('/registro', [RegistroController::class, 'showRegister'])
     ->name('registro');
 
 Route::post('/registro', [RegistroController::class, 'register'])
+<<<<<<< HEAD
     ->name('registro.post');
+=======
+    ->name('registro.post');
+
+    // Cerrar sesión general (para que funcione /logout desde cualquier vista)
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
+
+// Ver y actualizar perfil del usuario
+Route::middleware('auth')->group(function () {
+    Route::get('/perfil', function () {
+        $cliente = \Illuminate\Support\Facades\DB::table('cliente')
+            ->where('id_usuario', auth()->id())
+            ->first();
+
+        return view('perfil', compact('cliente'));
+    })->name('perfil');
+
+Route::put('/perfil', function (\Illuminate\Http\Request $request) {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'telefono' => 'nullable|string|max:20',
+            'direccion' => 'nullable|string|max:255',
+            'colonia' => 'nullable|string|max:150',
+            'ciudad' => 'nullable|string|max:150',
+            'estado' => 'nullable|string|max:150',
+            'codigo_postal' => 'nullable|string|max:10',
+            'referencias' => 'nullable|string|max:500',
+        ]);
+
+        // Actualizar nombre en users
+        \Illuminate\Support\Facades\DB::table('users')
+            ->where('id', auth()->id())
+            ->update([
+                'name' => $request->name,
+                'updated_at' => now(),
+            ]);
+
+        // Si es cliente, actualizar o crear sus datos de envío
+        if (auth()->user()->rol === 'cliente') {
+            \Illuminate\Support\Facades\DB::table('cliente')->updateOrInsert(
+                ['id_usuario' => auth()->id()],
+                [
+                    'telefono' => $request->telefono,
+                    'direccion' => $request->direccion,
+                    'colonia' => $request->colonia,
+                    'ciudad' => $request->ciudad,
+                    'estado' => $request->estado,
+                    'codigo_postal' => $request->codigo_postal,
+                    'referencias' => $request->referencias,
+                ]
+            );
+        }
+
+        return back()->with('success', 'Tus datos se actualizaron correctamente.');
+    })->name('perfil.update');
+});
+
+    Route::get('/preguntasfrecuentes', function () {
+    return view('pregfrec');
+})->name('preguntasfrecuentes');
+
+Route::middleware('auth')->group(function () {
+
+    Route::get('/administrador/perfil', [PerfilController::class, 'index'])
+        ->name('administrador.perfil');
+
+    Route::get('/administrador/perfil/editar', [PerfilController::class, 'editar'])
+        ->name('administrador.perfil.editar');
+
+    Route::put('/administrador/perfil/actualizar', [PerfilController::class, 'actualizar'])
+        ->name('administrador.perfil.actualizar');
+
+});
+>>>>>>> 96a93926762ddb96127c6592fec5754849423a44

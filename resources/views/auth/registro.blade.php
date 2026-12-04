@@ -230,7 +230,11 @@
             position: absolute;
             top: 15px;
             left: 20px;
+<<<<<<< HEAD
             color: #16834b;
+=======
+            color: #121e50;
+>>>>>>> 96a93926762ddb96127c6592fec5754849423a44
             text-decoration: none;
             font-size: 14px;
             font-weight: bold;
