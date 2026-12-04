@@ -8,9 +8,35 @@ use App\Http\Controllers\SeccionController;
 use App\Http\Controllers\ContenidoController;
 use App\Http\Controllers\RegistroController;
 use App\Http\Controllers\PerfilController;
+use Illuminate\Support\Facades\DB;
 
 Route::get('/', function () {
-    return view('welcome');
+
+    $contenidos = DB::table('contenido')
+        ->join('secciones', 'contenido.id_seccion', '=', 'secciones.id_secciones')
+        ->whereIn('secciones.id_secciones', [1, 2, 3, 4, 5])
+        ->where('secciones.status', 1)
+        ->where('contenido.status', 1)
+        ->select(
+            'secciones.id_secciones',
+            'secciones.nombre_secciones',
+            'contenido.id_contenido',
+            'contenido.contenido'
+        )
+        ->orderBy('contenido.id_contenido')
+        ->get()
+        ->groupBy('id_secciones');
+         $productos = DB::table('producto')
+        ->leftJoin('imagen', 'producto.id_imagen', '=', 'imagen.id_imagen')
+        ->select(
+            'producto.id',
+            'producto.nombre',
+            'imagen.ruta'
+        )
+        ->get();
+
+    return view('welcome', compact('contenidos', 'productos'));
+
 })->name('vista_inicio');
 
 Route::get('/contact', function () {

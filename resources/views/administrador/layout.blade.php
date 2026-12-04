@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -18,7 +19,6 @@
             --line: #e0e7e2;
             --surface: #ffffff;
             --page: #f4f7f3;
-            --panel-background: rgba(10, 20, 28, 0.42);
         }
 
         * {
@@ -41,9 +41,7 @@
                 rgba(5, 15, 36, 1) 100%);
         }
 
-        /* =================================
-           FONDO DE CIELO
-        ================================= */
+        /* FONDO DE CIELO */
 
         .sky-effects {
             position: fixed;
@@ -92,100 +90,70 @@
             box-shadow: 0 0 42px rgba(255, 190, 72, 0.72);
         }
 
-        /* =================================
-           ENCABEZADO
-        ================================= */
-
-        .store-header {
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            min-height: 82px;
-            padding: 8px 26px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            background: rgba(255, 255, 255, 0.96);
-            border-bottom: 1px solid var(--line);
-            backdrop-filter: blur(12px);
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .brand img {
-            width: 66px;
-            height: 66px;
-            object-fit: contain;
-        }
-
-        .brand h2 {
-            margin: 0;
-            color: var(--green-dark);
-            font-size: 1.2rem;
-            font-weight: 700;
-        }
-
-        .btn-cerrar {
-            background: var(--green);
-            color: white;
-            border: none;
-            padding: 11px 18px;
-            border-radius: 6px;
-            font-family: inherit;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .btn-cerrar:hover {
-            background: var(--green-dark);
-        }
-
-        /* =================================
-           CONTENEDOR PRINCIPAL
-        ================================= */
+        /* CONTENEDOR PRINCIPAL */
 
         .contenedor {
             display: flex;
             flex-direction: row;
             align-items: stretch;
-            min-height: calc(100vh - 82px);
+            min-height: 100vh;
         }
 
-        /* =================================
-           NAVBAR VERTICAL
-        ================================= */
+        /* NAVBAR VERTICAL */
 
         .sidebar {
             width: 265px;
             min-width: 265px;
             flex-shrink: 0;
-            padding: 28px 16px;
+            min-height: 100vh;
+            padding: 22px 16px;
+            display: flex;
+            flex-direction: column;
             background: rgba(255, 255, 255, 0.96);
             border-right: 1px solid var(--line);
             box-shadow: 2px 0 15px rgba(0,0,0,0.08);
         }
 
-        .sidebar h3 {
-            margin: 5px 10px 25px;
+        /* LOGO Y NOMBRE */
+
+        .sidebar-brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 5px 5px 20px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .sidebar-brand img {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
+        }
+
+        .sidebar-brand h2 {
+            margin: 8px 0 0;
             color: var(--green-dark);
             font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .sidebar h3 {
+            margin: 5px 10px 18px;
+            color: var(--green-dark);
+            font-size: 0.95rem;
             font-weight: 700;
         }
 
         .sidebar a {
             display: block;
             color: #3e5148;
-            padding: 14px 13px;
+            padding: 13px 12px;
             margin-bottom: 8px;
             text-decoration: none;
             border-radius: 6px;
-            font-size: 0.88rem;
+            font-size: 0.84rem;
             font-weight: 500;
             transition: 0.3s;
         }
@@ -196,9 +164,34 @@
             color: white;
         }
 
-        /* =================================
-           ÁREA CENTRAL
-        ================================= */
+        /* CERRAR SESIÓN ABAJO */
+
+        .sidebar-logout {
+            margin-top: auto;
+            padding-top: 18px;
+            border-top: 1px solid var(--line);
+        }
+
+        .sidebar-logout button {
+            width: 100%;
+            background: #fff0ed;
+            color: #b53b2c;
+            border: 1px solid #f2d0ca;
+            padding: 12px;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .sidebar-logout button:hover {
+            background: #b53b2c;
+            color: white;
+        }
+
+        /* ÁREA CENTRAL */
 
         .contenido {
             flex: 1;
@@ -229,37 +222,34 @@
             font-family: inherit;
         }
 
-        /* =================================
-           TABLET: NAVBAR SIGUE VERTICAL
-        ================================= */
+        /* TABLET */
 
         @media(max-width: 850px) {
-
-            .contenedor {
-                flex-direction: row;
-            }
-
             .sidebar {
                 width: 220px;
                 min-width: 220px;
                 padding: 20px 10px;
             }
 
+            .sidebar-brand img {
+                width: 70px;
+                height: 70px;
+            }
+
+            .sidebar-brand h2 {
+                font-size: 0.9rem;
+            }
+
             .sidebar h3 {
-                margin: 5px 8px 20px;
-                font-size: 0.95rem;
+                font-size: 0.9rem;
             }
 
             .sidebar a {
-                display: block;
                 padding: 12px 8px;
-                margin-bottom: 8px;
-                font-size: 0.78rem;
+                font-size: 0.76rem;
             }
 
             .contenido {
-                flex: 1;
-                min-width: 0;
                 padding: 18px;
             }
 
@@ -268,73 +258,52 @@
             }
         }
 
-        /* =================================
-           CELULARES: NAVBAR VERTICAL
-        ================================= */
+        /* CELULARES */
 
         @media(max-width: 500px) {
-
-            .store-header {
-                padding: 8px 12px;
-            }
-
-            .brand {
-                gap: 8px;
-            }
-
-            .brand img {
-                width: 48px;
-                height: 48px;
-            }
-
-            .brand h2 {
-                font-size: 0.85rem;
-            }
-
-            .btn-cerrar {
-                padding: 9px 10px;
-                font-size: 0.72rem;
-            }
-
-            .contenedor {
-                flex-direction: row;
-                overflow-x: auto;
-                align-items: stretch;
-            }
-
             .sidebar {
-                width: 160px;
-                min-width: 160px;
+                width: 155px;
+                min-width: 155px;
                 padding: 15px 8px;
             }
 
+            .sidebar-brand img {
+                width: 55px;
+                height: 55px;
+            }
+
+            .sidebar-brand h2 {
+                font-size: 0.75rem;
+            }
+
             .sidebar h3 {
-                font-size: 0.85rem;
+                font-size: 0.78rem;
                 margin: 5px 5px 15px;
             }
 
             .sidebar a {
-                display: block;
                 padding: 10px 7px;
-                font-size: 0.70rem;
+                font-size: 0.68rem;
                 margin-bottom: 7px;
             }
 
+            .sidebar-logout button {
+                padding: 10px 5px;
+                font-size: 0.68rem;
+            }
+
             .contenido {
-                flex: 1;
-                min-width: 300px;
-                padding: 12px;
+                min-width: 0;
+                padding: 10px;
             }
 
             .contenido-principal {
-                padding: 15px;
+                padding: 14px;
                 min-height: 450px;
             }
         }
 
-        /* =================================
-           MOVIMIENTO REDUCIDO
-        ================================= */
+        /* MOVIMIENTO REDUCIDO */
 
         @media(prefers-reduced-motion: reduce) {
             *,
@@ -352,40 +321,24 @@
 
 <body>
 
-    {{-- Fondo de cielo SunGo --}}
+    {{-- FONDO DE CIELO --}}
     <div class="sky-effects">
         <div class="sky-clouds"></div>
         <div class="sky-stars"></div>
         <div class="sky-celestial"></div>
     </div>
 
-    {{-- ENCABEZADO --}}
-    <header class="store-header">
-
-        <div class="brand">
-
-            {{-- Logo SunGo --}}
-            <img src="{{ asset('imagenes/logo.png') }}" alt="Logo SunGo">
-
-            <h2>SunGo | Administrador</h2>
-
-        </div>
-
-        <form method="POST" action="{{ route('administrador.logout') }}">
-            @csrf
-
-            <button type="submit" class="btn-cerrar">
-                Cerrar sesión
-            </button>
-        </form>
-
-    </header>
-
     {{-- CONTENEDOR GENERAL --}}
     <div class="contenedor">
 
         {{-- NAVBAR VERTICAL --}}
         <aside class="sidebar">
+
+            {{-- LOGO --}}
+            <div class="sidebar-brand">
+                <img src="{{ asset('imagenes/logo.png') }}" alt="Logo SunGo">
+                <h2>SunGo | Administrador</h2>
+            </div>
 
             <h3>Menú principal</h3>
 
@@ -419,15 +372,23 @@
                 📋 Administrar contenido
             </a>
 
+            {{-- CERRAR SESIÓN --}}
+            <div class="sidebar-logout">
+                <form method="POST" action="{{ route('administrador.logout') }}">
+                    @csrf
+                    <button type="submit">
+                        🚪 Cerrar sesión
+                    </button>
+                </form>
+            </div>
+
         </aside>
 
         {{-- ÁREA DONDE SE CARGAN LAS VISTAS --}}
         <main class="contenido">
 
             <div class="contenido-principal">
-
                 @yield('contenido')
-
             </div>
 
         </main>
@@ -438,4 +399,3 @@
 
 </body>
 </html>
-

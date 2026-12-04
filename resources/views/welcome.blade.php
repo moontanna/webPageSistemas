@@ -719,82 +719,74 @@
         <section class="mision-vision">
             <div class="glass-panel">
                 <h2>Misión</h2>
-                <p>En SunGo, nuestra misión es ofrecer soluciones de energía solar accesibles, eficientes y de calidad, permitiendo que más personas y empresas aprovechen la energía del sol para reducir sus gastos de electricidad y contribuir al cuidado del medio ambiente.</p>
+                <p>{{ $contenidos->get(2)?->first()?->contenido ?? 'Misión no disponible.' }}</p>
             </div>
             <div class="glass-panel">
                 <h2>Visión</h2>
-                <p>Ser una empresa líder en soluciones de energía solar accesible, reconocida por acercar las energías renovables a todos los hogares y negocios, impulsando un futuro más sostenible, económico y limpio para las próximas generaciones.</p>
+                <p>
+             {{ $contenidos->get(3)?->first()?->contenido ?? 'Visión no disponible.' }}
+                </p>
             </div>
         </section>
 
         <section class="objetivos glass-panel">
             <h2>Objetivo general</h2>
-            <p>Facilitar el acceso a la energía solar mediante paneles solares económicos, eficientes y de calidad.</p>
+            <p> {{ $contenidos->get(4)?->first()?->contenido ?? 'Objetivo general no disponible.' }}</p>
 
             <h2>Objetivos específicos</h2>
             <ol>
-                <li>Ofrecer paneles solares a precios accesibles.</li>
-                <li>Promover el uso de energías limpias y renovables.</li>
-                <li>Reducir los gastos de electricidad de nuestros clientes.</li>
-            </ol>
+        @forelse($contenidos->get(5, collect()) as $objetivo)
+            <li>{{ $objetivo->contenido }}</li>
+        @empty
+            <li>Objetivos específicos no disponibles.</li>
+        @endforelse
+    </ol>
         </section>
 
-        <section class="product-lineup glass-panel" id="products">
-            <h2>Productos</h2>
-            <div class="product-grid">
-                <article class="product-card">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=700&q=85" alt="Panel solar fotovoltaico">
-                    </div>
-                    <h3>ERA sistema fotovoltaico 1 panel solar 270 W</h3>
-                    <div class="product-rating">
-                        <span class="rating-stars" role="img" aria-label="Calificación: 2.8 de 5 estrellas">★★★<span class="empty">★★</span></span>
-                        <span>2.8 (12)</span>
-                    </div>
-                    <div class="product-sku">SKU 140576</div>
-                    <div class="product-price"><span>$</span><strong>13,249</strong><sup>00</sup></div>
-                </article>
-                <article class="product-card">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=700&q=85" alt="Dos paneles solares fotovoltaicos">
-                    </div>
-                    <h3>ERA sistema fotovoltaico 2 paneles solares 270 W</h3>
-                    <div class="product-rating">
-                        <span class="rating-stars" role="img" aria-label="Calificación: 3.8 de 5 estrellas">★★★★<span class="empty">★</span></span>
-                        <span>3.8 (10)</span>
-                    </div>
-                    <div class="product-sku">SKU 152751</div>
-                    <div class="product-price"><span>$</span><strong>22,499</strong><sup>00</sup></div>
-                </article>
-                <article class="product-card">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=85" alt="Panel solar portátil pequeño">
-                    </div>
-                    <h3>Ring panel solar pequeño USB-C - negro</h3>
-                    <div class="product-rating">
-                        <span class="rating-stars" role="img" aria-label="Calificación: 4.1 de 5 estrellas">★★★★<span class="empty">★</span></span>
-                        <span>4.1 (39)</span>
-                    </div>
-                    <div class="product-sku">SKU 226333</div>
-                    <div class="product-price"><span>$</span><strong>1,035</strong><sup>00</sup></div>
-                </article>
-                <article class="product-card">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=700&q=85" alt="Kit de paneles solares fotovoltaicos">
-                    </div>
-                    <h3>Kit fotovoltaico de 4400 W con 8 paneles solares monocristalinos</h3>
-                    <div class="product-rating">
-                        <span class="rating-stars" role="img" aria-label="Sin calificaciones"><span class="empty">★★★★★</span></span>
-                        <span>0 (0)</span>
-                    </div>
-                    <div class="product-sku">SKU 226563</div>
-                    <div class="product-price"><span>$</span><strong>79,999</strong><sup>00</sup></div>
-                </article>
-            </div>
-            <div class="product-shop-link">
-                <a href="{{ route('ventas') }}" class="btn-primary">Ir a la tienda</a>
-            </div>
-        </section>
+
+<section class="product-lineup glass-panel" id="products">
+
+    <h2>Productos</h2>
+
+    <div class="product-grid">
+
+        @forelse($productos as $producto)
+
+            <article class="product-card">
+
+                <div class="product-image">
+
+                    @if($producto->ruta)
+                        <img
+                            src="{{ asset($producto->ruta) }}"
+                            alt="{{ $producto->nombre }}"
+                        >
+                    @else
+                        <span>Imagen no disponible</span>
+                    @endif
+
+                </div>
+
+                <h3>{{ $producto->nombre }}</h3>
+
+            </article>
+
+        @empty
+
+            <p>No hay productos registrados.</p>
+
+        @endforelse
+
+    </div>
+
+    <div class="product-shop-link">
+        <a href="{{ route('ventas') }}" class="btn-primary">
+            Ir a la tienda
+        </a>
+    </div>
+
+</section>
+
     </main>
 
     <footer>
