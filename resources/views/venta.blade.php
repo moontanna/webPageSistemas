@@ -210,6 +210,146 @@
             color: #fff !important;
         }
 
+        //
+                .user-menu {
+            position: relative;
+        }
+
+        .user-trigger {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 12px 5px 6px;
+            border: 1px solid var(--line);
+            border-radius: 50px;
+            background: #f8faf9;
+            color: var(--ink);
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .user-trigger:hover {
+            border-color: var(--green);
+            background: #eef6f1;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--green);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .user-chevron {
+            font-size: 0.7rem;
+            color: var(--muted);
+            transition: transform 0.2s ease;
+        }
+
+        .user-menu.active .user-chevron {
+            transform: rotate(180deg);
+        }
+
+        .user-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            min-width: 230px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            box-shadow: 0 12px 28px rgba(23, 43, 37, 0.14);
+            padding: 8px;
+            z-index: 100;
+        }
+
+        .user-menu.active .user-dropdown {
+            display: block;
+            animation: fadeInDrop 0.18s ease-out;
+        }
+
+        @keyframes fadeInDrop {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dropdown-header {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 6px;
+        }
+
+        .dropdown-name {
+            display: block;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .dropdown-email {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 400;
+            color: var(--muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            padding: 9px 12px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--ink);
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 500;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .dropdown-item:hover {
+            background: #f2f6f4;
+            color: var(--green-dark);
+        }
+
+        .dropdown-item.danger {
+            color: #c93b37;
+        }
+
+        .dropdown-item.danger:hover {
+            background: #fdf2f2;
+        }
+
+
+        //
+
+        
+        
+
+
+
+
+
+
+
         main {
             width: min(calc(100% - 36px), var(--content-width));
             margin: 0 auto;
@@ -536,13 +676,45 @@
             <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
                 <span></span>
             </button>
-            <nav class="header-nav" id="mainNav" aria-label="Navegación principal">
+                        <nav class="header-nav" id="mainNav" aria-label="Navegación principal">
                 <a href="/">Inicio</a>
                 <a href="/ventas" aria-current="page">Tienda</a>
                 <a href="{{ route('calculadora') }}">Calculadora</a>
                 <a href="/#about">Nosotros</a>
                 <a class="contact-link" href="{{ route('contact') }}">Contactar</a>
+                 @auth
+                    <div class="user-menu" id="userMenu">
+                        <button type="button" class="user-trigger" id="userMenuBtn" aria-expanded="false">
+                            <span class="user-avatar">{{ substr(Auth::user()->name, 0, 1) }}</span>
+                            <span>{{ Auth::user()->name }}</span>
+                            <span class="user-chevron">▼</span>
+                        </button>
+
+                        <div class="user-dropdown">
+                            <div class="dropdown-header">
+                                <span class="dropdown-name">{{ Auth::user()->name }}</span>
+                                <span class="dropdown-email">{{ Auth::user()->email }}</span>
+                            </div>
+
+                            <a href="/perfil" class="dropdown-item">
+                                Mi perfil
+                            </a>
+
+                            <form action="/logout" method="POST" style="margin: 0;">
+                                @csrf
+                                <button type="submit" class="dropdown-item danger">
+                                    Cerrar sesión
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                @else
+                    <a href="{{ route('login') }}">Iniciar sesión</a>
+                @endauth
+
             </nav>
+
+
         </div>
     </header>
 
@@ -691,5 +863,33 @@
             });
         }
     </script>
+    //
+        <script>
+        const userMenu = document.getElementById('userMenu');
+        const userMenuBtn = document.getElementById('userMenuBtn');
+
+        if (userMenu && userMenuBtn) {
+            userMenuBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = userMenu.classList.toggle('active');
+                userMenuBtn.setAttribute('aria-expanded', isOpen);
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!userMenu.contains(e.target)) {
+                    userMenu.classList.remove('active');
+                    userMenuBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+    </script>
+//
+
+
+
+
+
+
+
 </body>
 </html>
