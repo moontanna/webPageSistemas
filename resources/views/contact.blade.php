@@ -302,19 +302,9 @@
     </style>
 </head>
 <body>
-    <header class="topbar">
-        <div class="topbar-inner">
-            <a class="brand" href="{{ route('vista_inicio') }}" aria-label="SunGo, inicio">
-                <img src="{{ asset('Imagenes/logo-sungo.png') }}" alt="SunGo Energía Solar">
-            </a>
-            <nav class="nav" aria-label="Navegación principal">
-                <a href="{{ route('vista_inicio') }}">Inicio</a>
-                <a href="{{ route('tienda') }}">Tienda</a>
-                <a href="{{ route('calculadora') }}">Calculadora</a>
-                <a href="{{ route('vista_inicio') }}#about">Nosotros</a>
-                <a href="{{ route('contact') }}" class="nav-button">Contáctanos</a>
-            </nav>
-        </div>
+    <header>
+    @include('vistasparciales.navbar')
+
     </header>
 
     <main class="page">

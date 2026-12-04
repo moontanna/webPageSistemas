@@ -176,3 +176,8 @@ Route::put('/perfil', function (\Illuminate\Http\Request $request) {
         return back()->with('success', 'Tus datos se actualizaron correctamente.');
     })->name('perfil.update');
 });
+
+    Route::get('/preguntasfrecuentes', function () {
+    return view('pregfrec');
+})->name('preguntasfrecuentes');
+

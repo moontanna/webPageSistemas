@@ -669,53 +669,11 @@
     </div>
 
     <header class="store-header">
-        <div class="header-inner">
-            <a class="brand" href="/" aria-label="SunGo, inicio">
-                <img src="{{ asset('Imagenes/logo-sungo.png') }}" alt="SunGo Energía Solar">
-            </a>
-            <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
-                <span></span>
-            </button>
-                        <nav class="header-nav" id="mainNav" aria-label="Navegación principal">
-                <a href="/">Inicio</a>
-                <a href="/ventas" aria-current="page">Tienda</a>
-                <a href="{{ route('calculadora') }}">Calculadora</a>
-                <a href="/#about">Nosotros</a>
-                <a class="contact-link" href="{{ route('contact') }}">Contactar</a>
-                 @auth
-                    <div class="user-menu" id="userMenu">
-                        <button type="button" class="user-trigger" id="userMenuBtn" aria-expanded="false">
-                            <span class="user-avatar">{{ substr(Auth::user()->name, 0, 1) }}</span>
-                            <span>{{ Auth::user()->name }}</span>
-                            <span class="user-chevron">▼</span>
-                        </button>
-
-                        <div class="user-dropdown">
-                            <div class="dropdown-header">
-                                <span class="dropdown-name">{{ Auth::user()->name }}</span>
-                                <span class="dropdown-email">{{ Auth::user()->email }}</span>
-                            </div>
-
-                            <a href="/perfil" class="dropdown-item">
-                                Mi perfil
-                            </a>
-
-                            <form action="/logout" method="POST" style="margin: 0;">
-                                @csrf
-                                <button type="submit" class="dropdown-item danger">
-                                    Cerrar sesión
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-                @else
-                    <a href="{{ route('login') }}">Iniciar sesión</a>
-                @endauth
-
-            </nav>
+       
+        @include('vistasparciales.navbar')
 
 
-        </div>
+        
     </header>
 
     <main>
@@ -863,33 +821,6 @@
             });
         }
     </script>
-    //
-        <script>
-        const userMenu = document.getElementById('userMenu');
-        const userMenuBtn = document.getElementById('userMenuBtn');
-
-        if (userMenu && userMenuBtn) {
-            userMenuBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const isOpen = userMenu.classList.toggle('active');
-                userMenuBtn.setAttribute('aria-expanded', isOpen);
-            });
-
-            document.addEventListener('click', (e) => {
-                if (!userMenu.contains(e.target)) {
-                    userMenu.classList.remove('active');
-                    userMenuBtn.setAttribute('aria-expanded', 'false');
-                }
-            });
-        }
-    </script>
-//
-
-
-
-
-
-
 
 </body>
 </html>
