@@ -127,8 +127,11 @@
         }
 
         .sidebar-brand img {
-            width: 85px;
-            height: 85px;
+            display: block;
+            align-self: center;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto;
             object-fit: contain;
         }
 
@@ -232,8 +235,8 @@
             }
 
             .sidebar-brand img {
-                width: 70px;
-                height: 70px;
+                width: 100px;
+                height: 100px;
             }
 
             .sidebar-brand h2 {
@@ -268,8 +271,8 @@
             }
 
             .sidebar-brand img {
-                width: 55px;
-                height: 55px;
+                width: 80px;
+                height: 80px;
             }
 
             .sidebar-brand h2 {
@@ -336,8 +339,8 @@
 
             {{-- LOGO --}}
             <div class="sidebar-brand">
-                <img src="{{ asset('imagenes/logo.png') }}" alt="Logo SunGo">
-                <h2>SunGo | Administrador</h2>
+                <img src="{{ asset('Imagenes/logo-sungo.png') }}" alt="SunGo Energía Solar">
+                <h2>Administrador</h2>
             </div>
 
             <h3>Menú principal</h3>
