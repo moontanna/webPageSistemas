@@ -230,7 +230,7 @@
             position: absolute;
             top: 15px;
             left: 20px;
-            color: #16834b;
+            color: #121e50;
             text-decoration: none;
             font-size: 14px;
             font-weight: bold;

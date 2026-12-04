@@ -51,6 +51,7 @@ class AuthController extends Controller
     // Iniciar sesión de clientes y administradores
     public function login(Request $request)
     {
+        
         $credentials = $request->validate([
             'email' => 'required|email',
             'password' => 'required',
