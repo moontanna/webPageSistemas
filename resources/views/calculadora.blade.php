@@ -41,6 +41,79 @@ html { scroll-behavior: smooth; }
             transition: background 0.8s ease;
         }
 
+        .calculadora-wrap h1 {
+            margin: 0;
+            color: #b9ef75;
+            font-size: clamp(1.8rem, 3vw, 2.25rem);
+            line-height: 1.15;
+        }
+
+        .calculadora-intro {
+            margin: 10px 0 24px;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.5;
+        }
+
+        .calculadora-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .calculadora-form-section {
+            min-width: 0;
+            margin: 0;
+            padding: 0;
+            border: 0;
+        }
+
+        .calculadora-form-section + .calculadora-form-section {
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.24);
+        }
+
+        .calculadora-form-section legend {
+            margin-bottom: 12px;
+            padding: 0;
+            color: #d9ffee;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .calculadora-form-grid--receipt {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .calculadora-form-grid--receipt .calculadora-field:last-child {
+            grid-column: auto;
+        }
+
+        .calculadora-field {
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .calculadora-field label {
+            margin: 0 0 8px;
+            line-height: 1.4;
+        }
+
+        .calculadora-field small {
+            display: block;
+            margin-top: 6px;
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 0.8rem;
+            line-height: 1.45;
+        }
+
+        .calculadora-submit {
+            margin-top: 22px;
+        }
+
 header {
     background: #174c35;
     color: white;
@@ -56,9 +129,9 @@ main {
 }
 
 .calculadora-wrap {
-    width: min(100%, 850px);
+    width: min(100%, 1120px);
     margin: 0 auto;
-    padding: 32px 36px;
+    padding: 40px clamp(24px, 4vw, 48px);
     border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 15px;
     background: var(--panel-background);
@@ -103,6 +176,7 @@ button {
     padding: 20px;
     border-radius: 12px;
     margin-top: 22px;
+    scroll-margin-top: 100px;
 }
 
 .resultado strong {
@@ -110,12 +184,120 @@ button {
     font-size: 25px;
 }
 
+.resultado h2 {
+    margin: 0 0 16px;
+}
+
+.resultado-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.resultado-item {
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.resultado-item p {
+    margin: 0 0 8px;
+    font-size: 0.88rem;
+    line-height: 1.4;
+}
+
+.resultado-item strong {
+    display: block;
+    font-size: 1.1rem;
+    line-height: 1.25;
+}
+
+.ahorro-estimado {
+    margin-top: 14px;
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 10px;
+    background: rgba(36, 118, 77, 0.28);
+}
+
+.ahorro-estimado h3 {
+    margin: 0 0 10px;
+    color: #d9ffee;
+}
+
+.ahorro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+}
+
+.ahorro-grid p {
+    margin: 0 0 6px;
+}
+
+.ahorro-grid strong {
+    display: block;
+    font-size: 1.25rem;
+}
+
 .nota {
     max-width: 850px;
-    margin: 18px auto 0;
+    margin: 12px auto 0;
     color: rgba(255, 255, 255, 0.82);
     font-size: 13px;
     line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+    .calculadora-wrap {
+        padding: 24px;
+    }
+
+    .calculadora-form-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .calculadora-form-grid--receipt .calculadora-field:last-child {
+        grid-column: auto;
+    }
+
+    .resultado-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 420px) {
+    .calculadora-wrap {
+        padding: 20px 16px;
+    }
+
+    .resultado {
+        padding: 16px;
+    }
+
+    .resultado h2 {
+        font-size: 1.2rem;
+    }
+
+    .resultado-item {
+        padding: 9px;
+    }
+
+    .resultado-item p {
+        font-size: 0.78rem;
+    }
+
+    .resultado-item strong,
+    .ahorro-grid strong {
+        font-size: 0.95rem;
+    }
+
+    .ahorro-estimado {
+        padding: 12px;
+    }
 }
         .sky-effects {
             position: fixed;
@@ -726,59 +908,131 @@ button {
 <main class="page">
     <section class="calculadora-wrap">
         <div class ="calculadora-left">
-        <h1 >Calcula tus paneles solares</h1>
-        <p>Utiliza los datos de tu recibo de luz de CFE.</p>
+            <h1>Calcula tu sistema de paneles solares</h1>
+            <p class="calculadora-intro">
+                Ingresa los datos de tu recibo y cuéntanos sobre tu techo.
+                Con eso estimaremos qué sistema podría instalar la agencia.
+            </p>
 
-         <label for="consumo">Consumo del periodo (kWh)</label>
-        <input id="consumo" type="number" min="1" step="any"
-               placeholder="Ej. 450" required>
+            <fieldset class="calculadora-form-section">
+                <legend>Datos de tu recibo</legend>
+                <div class="calculadora-form-grid calculadora-form-grid--receipt">
+                    <div class="calculadora-field">
+                        <label for="consumo">¿Cuántos kWh indica tu recibo?</label>
+                        <input id="consumo" type="number" min="1" step="any"
+                               placeholder="Ej. 450" aria-describedby="ayuda-consumo" required>
+                        <small id="ayuda-consumo">
+                            Anota el consumo del periodo, no el importe en pesos.
+                        </small>
+                    </div>
 
-        <label for="dias">Duración del periodo facturado</label>
-        <select id="dias">
-            <option value="30">30 días</option>
-            <option value="31">31 días</option>
-            <option value="28">28 días</option>
-            <option value="60" selected>60 días</option>
-            <option value="61">61 días</option>
-            <option value="62">62 días</option>
-        </select>
+                    <div class="calculadora-field">
+                        <label for="dias">¿Cuántos días incluye el recibo?</label>
+                        <select id="dias" aria-describedby="ayuda-dias" required>
+                            <option value="30">30 días</option>
+                            <option value="31">31 días</option>
+                            <option value="28">28 días</option>
+                            <option value="60" selected>60 días</option>
+                            <option value="61">61 días</option>
+                            <option value="62">62 días</option>
+                        </select>
+                        <small id="ayuda-dias">
+                            Revisa las fechas del periodo facturado.
+                        </small>
+                    </div>
 
-        <label for="horas">Horas solares pico promedio por día</label>
-        <input id="horas" type="number" value="5"
-               min="1" max="10" step="0.5">
+                    <div class="calculadora-field">
+                        <label for="importeRecibo">¿Cuánto pagaste en ese recibo?</label>
+                        <input id="importeRecibo" type="number" min="1" step="any"
+                               placeholder="Ej. 1800" aria-describedby="ayuda-importe" required>
+                        <small id="ayuda-importe">
+                            Importe total del mismo periodo, en pesos.
+                        </small>
+                    </div>
+                </div>
+            </fieldset>
 
-        <label for="panel">Potencia del panel solar (W)</label>
-        <select id="panel">
-            <option value="450">450 W</option>
-            <option value="500">500 W</option>
-            <option value="550" selected>550 W</option>
-            <option value="600">600 W</option>
-        </select>
+            <fieldset class="calculadora-form-section">
+                <legend>Condiciones de tu techo</legend>
+                <div class="calculadora-form-grid">
+                    <div class="calculadora-field">
+                        <label for="sombras">¿Tu techo recibe sombra durante el día?</label>
+                        <select id="sombras" aria-describedby="ayuda-sombras">
+                            <option value="1" selected>No, recibe sol directo</option>
+                            <option value="0.85">Sí, durante algunas horas</option>
+                            <option value="0.65">Sí, la mayor parte del día</option>
+                        </select>
+                        <small id="ayuda-sombras">
+                            Las sombras pueden reducir la energía que producen los paneles.
+                        </small>
+                    </div>
 
-        <button type="button" onclick="calcular()">
-            Calcular mi sistema solar
-        </button>
+                    <div class="calculadora-field">
+                        <label for="areaTecho">¿Cuánto espacio libre tienes en el techo?</label>
+                        <input id="areaTecho" type="number" min="0" step="any"
+                               placeholder="Ej. 20 m²" aria-describedby="ayuda-area" required>
+                        <small id="ayuda-area">
+                            Área libre sin obstáculos; estimamos 3 m² por panel.
+                        </small>
+                    </div>
+                </div>
+            </fieldset>
+
+            <button class="calculadora-submit" type="button" onclick="calcular()">
+                Calcular mi sistema solar
+            </button>
 
         <div class="resultado" id="resultado" aria-live="polite">
-            <h2>Tu recomendación SunGo</h2>
-            <p>Consumo promedio diario:</p>
-            <strong id="diario"></strong>
+            <h2>Propuesta preliminar de instalación</h2>
+            <div class="resultado-grid">
+                <div class="resultado-item">
+                    <p>Consumo mensual estimado:</p>
+                    <strong id="mensual"></strong>
+                </div>
+                <div class="resultado-item">
+                    <p>Panel recomendado:</p>
+                    <strong id="panelRecomendado"></strong>
+                </div>
+                <div class="resultado-item">
+                    <p>Cantidad de paneles:</p>
+                    <strong id="cantidad"></strong>
+                </div>
+                <div class="resultado-item">
+                    <p>Potencia total instalada:</p>
+                    <strong id="potencia"></strong>
+                </div>
+            </div>
 
-            <p>Consumo mensual estimado:</p>
-            <strong id="mensual"></strong>
+            <div class="ahorro-estimado">
+                <h3>Ahorro estimado</h3>
+                <div class="ahorro-grid">
+                    <div>
+                        <p>Ahorro de energía mensual:</p>
+                        <strong id="ahorroEnergia"></strong>
+                    </div>
+                    <div>
+                        <p>Ahorro estimado al mes:</p>
+                        <strong id="ahorroDineroMensual"></strong>
+                    </div>
+                    <div>
+                        <p>Ahorro estimado al año:</p>
+                        <strong id="ahorroDineroAnual"></strong>
+                    </div>
+                </div>
+            </div>
 
-            <p>Potencia solar aproximada:</p>
-            <strong id="potencia"></strong>
-
-            <p>Paneles solares estimados:</p>
-            <strong id="cantidad"></strong>
-
-            <p id="detalle"></p>
+            <p id="detalle">
+                La agencia debe validar la ubicación, las sombras y las
+                condiciones del techo antes de definir la instalación final.
+            </p>
             <p class="nota">
-                Estimación preliminar. El resultado no garantiza
-                eliminar el recibo de CFE. Deben revisarse la ubicación,
-                sombras, orientación, consumo histórico, condiciones de
-                instalación y requisitos de interconexión.
+                Estos resultados son una estimación inicial y no garantizan
+                que dejes de pagar el recibo de CFE. El ahorro se calcula con
+                el consumo y el importe que ingresaste; el monto real puede
+                variar según tu tarifa y las condiciones de instalación.
+                Consulta las
+                <a href="https://app.cfe.mx/Aplicaciones/CCFE/Tarifas/TarifasCRECasa/Casa.aspx"
+                   target="_blank" rel="noopener noreferrer">tarifas vigentes de CFE</a>.
             </p>
         </div>
     </section>
@@ -807,10 +1061,25 @@ button {
 
 <script>
 function calcular() {
+    const camposObligatorios = ["consumo", "dias", "importeRecibo", "areaTecho"]
+        .map(id => document.getElementById(id));
+    const campoInvalido = camposObligatorios.find(campo => !campo.checkValidity());
+
+    if (campoInvalido) {
+        campoInvalido.reportValidity();
+        return;
+    }
+
     const consumo = Number(document.getElementById("consumo").value);
     const dias = Number(document.getElementById("dias").value);
-    const horas = Number(document.getElementById("horas").value);
-    const wattsPanel = Number(document.getElementById("panel").value);
+    const importeReciboTexto =
+        document.getElementById("importeRecibo").value.trim();
+    const areaTechoTexto = document.getElementById("areaTecho").value.trim();
+    const factorSombra = Number(document.getElementById("sombras").value);
+    const horasSolaresEstimadas = 5;
+    const potenciaPanelWatts = 550;
+    const importeRecibo = Number(importeReciboTexto);
+    const areaTechoM2 = Number(areaTechoTexto);
 
     if (!Number.isFinite(consumo) || consumo <= 0) {
         alert("Ingresa el consumo en kWh que aparece en tu recibo.");
@@ -818,46 +1087,101 @@ function calcular() {
     }
 
     if (!Number.isFinite(dias) || dias <= 0 ||
-        !Number.isFinite(horas) || horas <= 0 || horas > 10) {
-        alert("Revisa los días del periodo y las horas solares.");
+        !Number.isFinite(factorSombra) || factorSombra <= 0 || factorSombra > 1) {
+        alert("Revisa los días del recibo y la opción de sombra del techo.");
+        return;
+    }
+
+    if (!Number.isFinite(importeRecibo) || importeRecibo <= 0) {
+        alert("Ingresa un importe válido en pesos.");
+        return;
+    }
+
+    if (!Number.isFinite(areaTechoM2) || areaTechoM2 < 0) {
+        alert("Ingresa un área válida en metros cuadrados.");
         return;
     }
 
     const consumoDiario = consumo / dias;
     const consumoMensual = consumoDiario * 30;
 
-    // Rendimiento global estimado del sistema: 80 %
-    const rendimiento = 0.80;
+    const rendimiento = 0.80 * factorSombra;
+    const potenciaNecesariaKW =
+        consumoDiario / (horasSolaresEstimadas * rendimiento);
+    const areaPorPanelM2 = 3;
+    const panelesNecesarios = Math.ceil(
+        potenciaNecesariaKW * 1000 / potenciaPanelWatts
+    );
+    const panelesMaximosPorArea = Math.floor(areaTechoM2 / areaPorPanelM2);
+    const paneles = Math.min(panelesNecesarios, panelesMaximosPorArea);
+    const potenciaInstaladaKW = paneles * potenciaPanelWatts / 1000;
+    const produccionMensualEstimada =
+        potenciaInstaladaKW * horasSolaresEstimadas * rendimiento * 30;
+    const ahorroEnergiaMensual =
+        Math.min(consumoMensual, produccionMensualEstimada);
+    const costoEfectivoKwhMXN = importeRecibo / consumo;
+    let ahorroPesosMensual =
+        ahorroEnergiaMensual * costoEfectivoKwhMXN;
 
-    // Potencia necesaria en kW
-    const potenciaKW = consumoDiario / (horas * rendimiento);
+    ahorroPesosMensual = Math.min(
+        ahorroPesosMensual,
+        importeRecibo * 30 / dias
+    );
 
-    // Redondear siempre hacia arriba
-    const paneles = Math.ceil(potenciaKW * 1000 / wattsPanel);
-    const potenciaInstalada = paneles * wattsPanel / 1000;
-
-    document.getElementById("diario").textContent =
-        consumoDiario.toFixed(2) + " kWh/día";
+    const areaRequeridaM2 = panelesNecesarios * areaPorPanelM2;
+    const areaUtilizadaM2 = paneles * areaPorPanelM2;
+    const formatoMoneda = new Intl.NumberFormat("es-MX", {
+        style: "currency",
+        currency: "MXN",
+        maximumFractionDigits: 0
+    });
 
     document.getElementById("mensual").textContent =
         consumoMensual.toFixed(1) + " kWh/mes";
 
+    document.getElementById("panelRecomendado").textContent =
+        potenciaPanelWatts + " W";
+
     document.getElementById("potencia").textContent =
-        potenciaKW.toFixed(2) + " kW";
+        potenciaInstaladaKW.toFixed(2) + " kWp";
 
     document.getElementById("cantidad").textContent =
         paneles + (paneles === 1 ? " panel" : " paneles");
 
+    let detalleArea;
+
+    if (paneles < panelesNecesarios) {
+        detalleArea = "El espacio disponible permite instalar hasta " +
+            paneles + " paneles. Para cubrir el consumo estimado se " +
+            "necesitarían " + panelesNecesarios + ", en un área aproximada " +
+            "de " + areaRequeridaM2.toFixed(1) + " m².";
+    } else {
+        detalleArea = "El espacio disponible es suficiente para instalar " +
+            "los " + paneles + " paneles propuestos; ocuparían cerca de " +
+            areaUtilizadaM2.toFixed(1) + " m².";
+    }
+
+    document.getElementById("ahorroEnergia").textContent =
+        ahorroEnergiaMensual.toFixed(1) + " kWh/mes";
+
+    document.getElementById("ahorroDineroMensual").textContent =
+        formatoMoneda.format(ahorroPesosMensual) + " MXN";
+
+    document.getElementById("ahorroDineroAnual").textContent =
+        formatoMoneda.format(ahorroPesosMensual * 12) + " MXN";
+
     document.getElementById("detalle").textContent =
-        "Con " + paneles + " paneles de " + wattsPanel +
-        " W, la potencia instalada sería de " +
-        potenciaInstalada.toFixed(2) +
-        " kWp. La producción real dependerá de las condiciones del sitio.";
+        "La propuesta considera paneles de " + potenciaPanelWatts +
+        " W y un promedio de " + horasSolaresEstimadas +
+        " horas de sol al día. La producción se ajusta según la sombra " +
+        "indicada. " + detalleArea +
+        " La agencia deberá revisar el techo y la ubicación para confirmar " +
+        "el sistema adecuado.";
 
     document.getElementById("resultado").style.display = "block";
     document.getElementById("resultado").scrollIntoView({
         behavior: "smooth",
-        block: "nearest"
+        block: "start"
     });
 }
 </script>
