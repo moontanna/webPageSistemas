@@ -210,6 +210,146 @@
             color: #fff !important;
         }
 
+        //
+                .user-menu {
+            position: relative;
+        }
+
+        .user-trigger {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 12px 5px 6px;
+            border: 1px solid var(--line);
+            border-radius: 50px;
+            background: #f8faf9;
+            color: var(--ink);
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .user-trigger:hover {
+            border-color: var(--green);
+            background: #eef6f1;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--green);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .user-chevron {
+            font-size: 0.7rem;
+            color: var(--muted);
+            transition: transform 0.2s ease;
+        }
+
+        .user-menu.active .user-chevron {
+            transform: rotate(180deg);
+        }
+
+        .user-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            min-width: 230px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            box-shadow: 0 12px 28px rgba(23, 43, 37, 0.14);
+            padding: 8px;
+            z-index: 100;
+        }
+
+        .user-menu.active .user-dropdown {
+            display: block;
+            animation: fadeInDrop 0.18s ease-out;
+        }
+
+        @keyframes fadeInDrop {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dropdown-header {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 6px;
+        }
+
+        .dropdown-name {
+            display: block;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .dropdown-email {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 400;
+            color: var(--muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            padding: 9px 12px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--ink);
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 500;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .dropdown-item:hover {
+            background: #f2f6f4;
+            color: var(--green-dark);
+        }
+
+        .dropdown-item.danger {
+            color: #c93b37;
+        }
+
+        .dropdown-item.danger:hover {
+            background: #fdf2f2;
+        }
+
+
+        //
+
+        
+        
+
+
+
+
+
+
+
         main {
             width: min(calc(100% - 36px), var(--content-width));
             margin: 0 auto;
@@ -529,21 +669,11 @@
     </div>
 
     <header class="store-header">
-        <div class="header-inner">
-            <a class="brand" href="/" aria-label="SunGo, inicio">
-                <img src="{{ asset('Imagenes/logo-sungo.png') }}" alt="SunGo Energía Solar">
-            </a>
-            <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
-                <span></span>
-            </button>
-            <nav class="header-nav" id="mainNav" aria-label="Navegación principal">
-                <a href="/">Inicio</a>
-                <a href="/ventas" aria-current="page">Tienda</a>
-                <a href="{{ route('calculadora') }}">Calculadora</a>
-                <a href="/#about">Nosotros</a>
-                <a class="contact-link" href="{{ route('contact') }}">Contactar</a>
-            </nav>
-        </div>
+       
+        @include('vistasparciales.navbar')
+
+
+        
     </header>
 
     <main>
@@ -691,5 +821,6 @@
             });
         }
     </script>
+
 </body>
 </html>
