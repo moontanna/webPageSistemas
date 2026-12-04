@@ -575,6 +575,54 @@
             color: #d7d7d7;
         }
 
+        .mision-vision {
+            margin-top: 26px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 26px;
+        }
+
+        .mision-vision .glass-panel {
+            padding: 28px 32px;
+            font-size: 1.05rem;
+            line-height: 1.55;
+        }
+
+        .mision-vision h2 {
+            margin: 0 0 12px;
+            font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .mision-vision p {
+            margin: 0;
+        }
+
+        .objetivos {
+            margin-top: 26px;
+            padding: 28px 32px;
+            font-size: 1.05rem;
+            line-height: 1.55;
+        }
+
+        .objetivos h2 {
+            margin: 0 0 12px;
+            font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .objetivos p {
+            margin: 0 0 22px;
+        }
+
+        .objetivos ol {
+            margin: 0;
+            padding-left: 22px;
+            line-height: 1.8;
+        }
+
         @media (max-width: 980px) {
             .topbar {
                 flex-wrap: wrap;
@@ -588,6 +636,10 @@
             }
 
             .top-intro {
+                grid-template-columns: 1fr;
+            }
+
+            .mision-vision {
                 grid-template-columns: 1fr;
             }
 
@@ -725,7 +777,7 @@
                     </form>
                 @endguest
 
-                <a href="/contact" class="nav-button">Contáctanos</a>
+                <a href="/administrador/login" class="nav-button">Iniciar sesión</a>
             </nav>
         </div>
 
@@ -756,43 +808,6 @@
                         <li>Mayor valor en tu propiedad.</li>
                     </ul>
                     <a href="{{ route('ventas') }}" class="btn-primary">Visitar tienda</a>
-                </div>
-            </div>
-        </section>
-
-        <section class="purpose-section" aria-labelledby="purpose-title">
-            <div class="intro-copy glass-panel">
-                <h2 id="purpose-title">Nuestro propósito</h2>
-                <div class="purpose-grid">
-                    <article class="purpose-card purpose-card-with-image">
-                        <div>
-                            <h3>Misión</h3>
-                            <p>Acercar soluciones de energía solar confiables a hogares y negocios de Yucatán, con asesoría y productos que les ayuden a aprovechar el sol, reducir su gasto eléctrico y avanzar hacia un consumo más responsable.</p>
-                        </div>
-                        <img class="purpose-image" src="https://www.yucatan.gob.mx/docs/saladeprensa/10554_3_780.jpg" alt="Paneles solares en Yucatán" loading="lazy">
-                    </article>
-
-                    <article class="purpose-card purpose-card-with-image">
-                        <div>
-                            <h3>Visión</h3>
-                            <p>Ser una empresa referente en energía solar en Yucatán por la calidad de nuestras soluciones y nuestro compromiso con un futuro más sostenible.</p>
-                        </div>
-                        <img class="purpose-image" src="https://i0.wp.com/newspack-yucatan.s3.amazonaws.com/uploads/2026/04/cfe-transicion-energetica-peninsula-yucatan-inversion-extranjera-dos-parques-solares.png?fit=780,468&amp;ssl=1" alt="Parque solar fotovoltaico en Yucatán" loading="lazy">
-                    </article>
-
-                    <article class="purpose-card">
-                        <h3>Objetivo general</h3>
-                        <p>Impulsar la adopción de energía solar en hogares y negocios mediante soluciones adecuadas a sus necesidades, acompañándolos para aprovechar mejor los recursos renovables y disminuir su dependencia de la red eléctrica.</p>
-                    </article>
-
-                    <article class="purpose-card">
-                        <h3>Objetivos específicos</h3>
-                        <ul>
-                            <li>Orientar a cada cliente para identificar una solución solar acorde con su consumo y presupuesto.</li>
-                            <li>Promover los beneficios económicos y ambientales de la energía renovable.</li>
-                            <li>Brindar atención cercana durante el proceso de selección y compra.</li>
-                        </ul>
-                    </article>
                 </div>
             </div>
         </section>
